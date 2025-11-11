@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Pratos - Delícia Moçambique</title>
+    <!-- Mantenha o link para o seu CSS principal para manter o estilo -->
+    <link rel="stylesheet" href="style.css"> 
+    <!-- Adicione o Font Awesome para o ícone de voltar e redes sociais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- CSS Específico para a Galeria e a Nova Seção de Informações -->
+    <style>
+        /* Ajuste para a página de galeria */
+        body {
+            background-color: #1A3636; /* Cor de fundo do seu site */
+            padding-top: 70px; /* Espaço para o header fixo */
+        }
+
+        .gallery-header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .gallery-title {
+            font-size: 2.5rem;
+            color: #C8A870;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+        }
+
+        .gallery-subtitle {
+            font-size: 1rem;
+            color: #F5F5DC;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr ));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border: 1px solid #C8A870;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px; /* Altura fixa para as imagens */
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Estilo para a Nova Seção de Informações */
+        .info-section {
+            background-color: #0F2424; /* Cor de fundo mais escura */
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid #C8A870;
+        }
+
+        .info-section h2 {
+            font-size: 2rem;
+            color: #C8A870;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        .info-section p {
+            max-width: 800px;
+            margin: 0 auto 15px auto;
+            color: #F5F5DC;
+            line-height: 1.8;
+        }
+
+        /* Botão de Voltar */
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #C8A870;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .back-button:hover {
+            color: #F5F5DC;
+        }
+    </style>
+</head>
+<!-- BARRA DE PESQUISA (Inicialmente oculta) -->
+<div id="search-bar" class="search-bar">
+    <div class="container">
+        <input type="text" id="search-input" placeholder="Pesquisar no menu...">
+        <button id="search-button" class="btn btn-primary">Pesquisar</button>
+    </div>
+</div>
+
+<body>
+    <!-- HEADER COMPLETO FORNECIDO PELO USUÁRIO -->
+    <header id="header" class="header">
+       <div class="header-container">
+            <!-- O LOGO AGORA É UM LINK PARA A PÁGINA INICIAL -->
+            <a href="index.html" class="logo">
+                <span class="logo-text">Delícia</span>
+            </a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html#home" class="nav-link">HOME</a></li>
+                    <li><a href="index.html#menu" class="nav-link">MENU</a></li>
+                    <li><a href="index.html#featured" class="nav-link">DESTAQUE</a></li>
+                    <li><a href="index.html#reserva" class="nav-link">RESERVA</a></li>
+                    <li><a href="index.html#sobre" class="nav-link">SOBRE</a></li>
+                    <li><a href="index.html#contacto" class="nav-link">CONTACTO</a></li>
+                </ul>
+            </nav>
+            <div class="search-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="gallery-header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Voltar à Página Inicial
+            </a>
+            <h1 class="gallery-title">A Nossa Galeria de Pratos</h1>
+            <p class="gallery-subtitle">Uma amostra visual da autêntica culinária moçambicana.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Item 1 (Use as suas próprias URLs de imagem) -->
+            <div class="gallery-item">
+                <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762612557170_prato-de-carne-de-bife-grelhado-com-legumes-em-fundo-branco-foto-para-o-cardapio.jpg?alt=media&token=025b205b-cb7c-4ad0-b212-8f729abfbd97" alt="Grelhado de Carne">
+            </div>
+            <!-- Item 2 -->
+            <div class="gallery-item">
+                <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762614296030_baked-chicken-wings-asian-style-tomatoes-sauce-plate.jpg?alt=media&token=e78081c4-6e69-4ab0-a75f-2b9cba3d77f5" alt="Frango à Peri-Peri">
+            </div>
+            <!-- Item 3 -->
+            <div class="gallery-item">
+                <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762610320017_deliciosos-frutos-mar-na-mesa.jpg?alt=media&token=92dd7ce9-e676-4c44-80fb-80e281db4781" alt="Camarão Piri-Piri">
+            </div>
+            <!-- Item 4 -->
+            <div class="gallery-item">
+                <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762610250978_salmao-grelhado-com-salada.jpg?alt=media&token=4cb00db1-99d8-4862-8b53-f65f2b287bca" alt="Peixe Grelhado">
+            </div>
+            <!-- Item 5 -->
+            <div class="gallery-item">
+                <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762614530407_barbecued-red-pork-sauce-with-rice.jpg?alt=media&token=47550e22-fb97-4f7f-bee9-039b1a1b62fe" alt="Arroz de Marisco">
+            </div>
+            <!-- Item 6 -->
+            <div class="gallery-item">
+                <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762612028680_deliciosos-biscoitos-de-chocolate-e-coco-com-coco.jpg?alt=media&token=9bef74c4-f2be-48cb-b6c8-7ec050d3d59e" alt="Doce de Coco">
+            </div>
+            <!-- Adicione mais itens aqui, usando as URLs das suas fotos -->
+        </div>
+    </main>
+
+    <!-- NOVA SEÇÃO DE INFORMAÇÕES -->
+    <section class="info-section">
+        <div class="container">
+            <h2>A Arte da Culinária Moçambicana</h2>
+            <p>Cada prato que vê na nossa galeria é preparado com ingredientes frescos e locais, seguindo receitas tradicionais que celebram a rica herança gastronómica de Moçambique. Acreditamos que a comida é uma forma de arte e uma expressão de cultura.</p>
+            <p>Visite-nos para experimentar estas delícias pessoalmente. Estamos ansiosos para recebê-lo!</p>
+        </div>
+    </section>
+
+    <!-- FOOTER (Copie o seu footer completo do ficheiro principal ) -->
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Restaurante Delícia Moçambique. Todos os direitos reservados.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com" target="_blank" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com" target="_blank" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.twitter.com" target="_blank" class="social-link" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

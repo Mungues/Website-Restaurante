@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícia Moçambique - Restaurante Tradicional</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Adicione esta linha no seu HTML, dentro da tag <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body style="height: 100vh; overflow-y: scroll;">
+    <!-- HEADER -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <!-- O LOGO AGORA É UM LINK PARA A PÁGINA INICIAL -->
+            <a href="index.html" class="logo">
+                <span class="logo-text">Delícia</span>
+            </a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">HOME</a></li>
+                    <li><a href="#menu" class="nav-link">MENU</a></li>
+                    <li><a href="#featured" class="nav-link">DESTAQUE</a></li>
+                    <li><a href="#reserva" class="nav-link">RESERVA</a></li>
+                    <li><a href="#sobre" class="nav-link">SOBRE</a></li>
+                    <li><a href="#contacto" class="nav-link">CONTACTO</a></li>
+                </ul>
+            </nav>
+            <div class="search-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </div>
+            <!-- Dentro de <div class="header-container">, antes ou depois do .search-icon -->
+<div class="menu-toggle" id="menu-toggle">
+    <!-- Ícone de Hambúrguer (Font Awesome) -->
+    <i class="fas fa-bars"></i> 
+</div>
+
+        </div>
+    </header>
+    <!-- BARRA DE PESQUISA (Inicialmente oculta) -->
+<div id="search-bar" class="search-bar">
+    <div class="container">
+        <input type="text" id="search-input" placeholder="Pesquisar no menu...">
+        <button id="search-button" class="btn btn-primary">Pesquisar</button>
+    </div>
+</div>
+
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Sabores que Encantam</h1>
+            <p class="hero-subtitle">Autêntica culinária moçambicana em um ambiente acolhedor</p>
+           <a href="galeria.html" class="btn btn-primary">EXPLORAR MENU</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762807664770_min.jpg?alt=media&token=96dae2c1-dc25-4eed-a3ff-b37e11a20dbf" alt="Prato destaque do restaurante">
+        </div>
+    </section>
+    
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">NOSSO MENU</h2>
+                <p class="section-subtitle">Descubra os melhores pratos da culinária moçambicana</p>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762612557170_prato-de-carne-de-bife-grelhado-com-legumes-em-fundo-branco-foto-para-o-cardapio.jpg?alt=media&token=025b205b-cb7c-4ad0-b212-8f729abfbd97" alt="Grelhado de Carne">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Grelhado de Carne</h3>
+                        <p class="menu-card-desc">Bife Grelhado com Legumes</p>
+                        <span class="menu-price">350 MZN</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762614296030_baked-chicken-wings-asian-style-tomatoes-sauce-plate.jpg?alt=media&token=e78081c4-6e69-4ab0-a75f-2b9cba3d77f5" alt="Frango à Peri-Peri">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Frango à Peri-Peri</h3>
+                        <p class="menu-card-desc">Frango grelhado com molho picante tradicional</p>
+                        <span class="menu-price">450 MZN</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762610320017_deliciosos-frutos-mar-na-mesa.jpg?alt=media&token=92dd7ce9-e676-4c44-80fb-80e281db4781" alt="Camarão Piri-Piri">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Camarão Piri-Piri</h3>
+                        <p class="menu-card-desc">Camarões frescos do Índico com especiarias</p>
+                        <span class="menu-price">550 MZN</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762610250978_salmao-grelhado-com-salada.jpg?alt=media&token=4cb00db1-99d8-4862-8b53-f65f2b287bca" alt="Peixe Grelhado">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Peixe Grelhado</h3>
+                        <p class="menu-card-desc">Peixe fresco do dia com limão e ervas aromáticas</p>
+                        <span class="menu-price">480 MZN</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762614530407_barbecued-red-pork-sauce-with-rice.jpg?alt=media&token=47550e22-fb97-4f7f-bee9-039b1a1b62fe" alt="Arroz de Marisco">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Arroz de Marisco</h3>
+                        <p class="menu-card-desc">Arroz aromático com camarão, lula e peixe</p>
+                        <span class="menu-price">520 MZN</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-image">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762612028680_deliciosos-biscoitos-de-chocolate-e-coco-com-coco.jpg?alt=media&token=9bef74c4-f2be-48cb-b6c8-7ec050d3d59e" alt="Doce de Coco">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Doce de Coco</h3>
+                        <p class="menu-card-desc">Sobremesa cremosa com coco moçambicano</p>
+                        <span class="menu-price">240 MZN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED SECTION -->
+    <section id="featured" class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">DO CHEFE PARA SI</h2>
+            </div>
+
+            <div class="featured-content">
+                <div class="featured-image">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/ivan-1ecea.appspot.com/o/imagens%2F1762800907684_waiter-holding-platter-iskender-kebab-served-with-yoghurt-vegetable-slices.jpg?alt=media&token=0034b42e-04ce-432a-a548-ef8e0f9823ed" alt="Prato Destaque">
+                </div>
+                <div class="featured-text">
+                    <h3 class="featured-title">Delícia do Chef</h3>
+                    <p class="featured-desc">Uma combinação exclusiva de sabores frescos e ingredientes selecionados, cuidadosamente preparada para surpreender o seu paladar.</p>
+                    <ul class="featured-list">
+                        <li>✓ Ingredientes 100% frescos</li>
+                        <li>✓ Preparado na hora</li>
+                        <li>✓ Receita exclusiva</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVA SECTION -->
+    <section id="reserva" class="reserva-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">FAÇA SUA RESERVA</h2>
+                <p class="section-subtitle">Reserve sua mesa e desfrute de uma experiência inesquecível</p>
+            </div>
+
+            <form class="reserva-form" id="reserva-form" action="#" method="POST">
+                <div class="form-group">
+                    <input type="text" placeholder="Seu Nome" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Seu Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Seu Telefone" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <input type="time" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="">Número de Pessoas</option>
+                        <option value="1">1 Pessoa</option>
+                        <option value="2">2 Pessoas</option>
+                        <option value="3">3 Pessoas</option>
+                        <option value="4">4 Pessoas</option>
+                        <option value="5">5 Pessoas</option>
+                        <option value="6">6+ Pessoas</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">RESERVAR AGORA</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SOBRE SECTION -->
+    <section id="sobre" class="sobre-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">SOBRE NÓS</h2>
+            </div>
+
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <p>Fundado em 2020 em Maputo, o Restaurante Delícia Moçambique celebra a rica culinária africana com influências portuguesas. Usamos ingredientes frescos do mercado local para criar pratos que aquecem o coração e a alma.</p>
+                    <p>Nossa missão é proporcionar uma experiência gastronómica autêntica, onde cada prato conta uma história da tradição moçambicana. Com um ambiente acolhedor e atendimento atencioso, garantimos que cada visita seja memorável.</p>
+                </div>
+                <div class="sobre-image">
+                    <img src="https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000/" alt="Interior do restaurante">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO SECTION -->
+    <section id="contacto" class="contacto-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title12">ENTRE EM CONTACTO</h2>
+            </div>
+
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <h3>Informações de Contacto</h3>
+                    <p><strong>Email:</strong> info@deliciamocambique.com</p>
+                    <p><strong>Telefone:</strong> +258 21 123456</p>
+                    <p><strong>Endereço:</strong> Av. Julius Nyerere, 123 - Maputo, Moçambique</p>
+                    <p><strong>Horário:</strong> Seg-Dom: 11:00 - 23:00</p>
+                </div>
+
+                <form class="contacto-form" id="contacto-form" action="#" method="POST">
+                    <input type="text" placeholder="Seu Nome" required>
+                    <input type="email" placeholder="Seu Email" required>
+                    <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">ENVIAR</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Restaurante Delícia Moçambique. Todos os direitos reservados.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com" target="_blank" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com" target="_blank" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.twitter.com" target="_blank" class="social-link" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
