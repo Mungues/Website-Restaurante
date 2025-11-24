@@ -1,25 +1,4 @@
-// ===== FUNCIONALIDADE DE PESQUISA =====
-document.addEventListener('DOMContentLoaded', () => {
-    // ... (Seu código existente de inicialização)
-    
-    const searchIcon = document.querySelector('.search-icon');
-    const searchBar = document.getElementById('search-bar');
-    const searchInput = document.getElementById('search-input');
-    
-    if (searchIcon && searchBar) {
-        searchIcon.addEventListener('click', () => {
-            // Alterna a classe 'active' para mostrar/esconder a barra
-            searchBar.classList.toggle('active');
-            
-            // Foca no campo de input quando a barra é aberta
-            if (searchBar.classList.contains('active')) {
-                searchInput.focus();
-            }
-        });
-    }
-    
-    // ... (Seu código existente de inicialização)
-});
+// NO SEU ARQUIVO JAVASCRIPT (script.js) - VERSÃO FINAL E CORRIGIDA
 
 // ===== DADOS DO MENU =====
 const menuData = [
@@ -37,8 +16,10 @@ let cart = [];
 let currentFilter = 'todos';
 
 // ===== RENDERIZAR MENU =====
-function renderMenu(filter = 'todos' ) {
+function renderMenu(filter = 'todos'  ) {
     const menuGrid = document.getElementById('menu-grid');
+    if (!menuGrid) return; // Proteção
+    
     menuGrid.innerHTML = '';
     
     const filtered = filter === 'todos' ? menuData : menuData.filter(item => item.category === filter);
@@ -61,23 +42,13 @@ function renderMenu(filter = 'todos' ) {
     });
 }
 
-// ===== FILTROS =====
-document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderMenu(currentFilter);
-    });
-});
-
-
-
-// ===== ATUALIZAR CARRINHO =====
+// ===== ATUALIZAR CARRINHO (MANTIDO) =====
 function updateCart() {
     const cartCount = document.querySelector('.cart-count');
     const cartItems = document.getElementById('cart-items');
     const cartTotal = document.getElementById('cart-total');
+    
+    if (!cartCount || !cartItems || !cartTotal) return; // Proteção
     
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
     cartCount.textContent = totalItems;
@@ -102,14 +73,90 @@ function updateCart() {
     cartTotal.textContent = `MZN ${total}`;
 }
 
-// NO SEU ARQUIVO JAVASCRIPT (script.js)
-document.addEventListener('DOMContentLoaded', () => {
-    const menuToggle = document.getElementById('menu-toggle');
-    const header = document.getElementById('header'); // O elemento que contém a classe 'nav-open'
+// ===================================================
+// ===== FORM HANDLERS (COM LOADING E MENSAGEM NA PÁGINA) =====
+// ===================================================
+function handleFormSubmit(e) {
+    e.preventDefault(); // IMPEDE O ENVIO PADRÃO DO FORMULÁRIO
 
+    const form = e.target;
+    const formId = form.id;
+    const messageElement = document.getElementById(formId.replace('-form', '-message'));
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    // 1. Oculta qualquer mensagem anterior
+    if (messageElement) {
+        messageElement.classList.remove('show');
+    }
+
+    // 2. Verifica se todos os campos obrigatórios foram preenchidos
+    if (!form.checkValidity()) {
+        return;
+    }
+
+    // 3. Inicia o estado de carregamento no botão
+    if (submitButton) {
+        submitButton.classList.add('loading');
+    }
+
+    // 4. Simula o processamento do servidor com um atraso de 2 segundos (2000ms)
+    setTimeout(() => {
+        let successMessage = '';
+
+        if (formId === 'reserva-form') {
+            successMessage = 'Reserva realizada com sucesso! Entraremos em contacto brevemente. 🎉';
+        } else if (formId === 'contacto-form') {
+            successMessage = 'Mensagem enviada com sucesso! Agradecemos o seu contacto. 😊';
+        }
+
+        // 5. Exibe a mensagem de sucesso na página
+        if (messageElement) {
+            messageElement.innerHTML = successMessage;
+            messageElement.classList.add('show');
+        }
+
+        // 6. Limpa o formulário
+        form.reset();
+
+        // 7. Remove o estado de carregamento do botão
+        if (submitButton) {
+            submitButton.classList.remove('loading');
+        }
+
+        // 8. Opcional: Esconde a mensagem após 5 segundos
+        setTimeout(() => {
+            if (messageElement) {
+                messageElement.classList.remove('show');
+            }
+        }, 5000);
+
+    }, 2000); // Atraso de 2 segundos para o loading realista
+}
+
+
+// ===================================================
+// ===== INICIALIZAÇÃO E ADIÇÃO DE LISTENERS (FINAL E CONSOLIDADO) =====
+// ===================================================
+document.addEventListener('DOMContentLoaded', () => {
+    // ===== FUNCIONALIDADE DE PESQUISA (MANTIDO) =====
+    const searchIcon = document.querySelector('.search-icon');
+    const searchBar = document.getElementById('search-bar');
+    const searchInput = document.getElementById('search-input');
+    
+    if (searchIcon && searchBar && searchInput) {
+        searchIcon.addEventListener('click', () => {
+            searchBar.classList.toggle('active');
+            if (searchBar.classList.contains('active')) {
+                searchInput.focus();
+            }
+        });
+    }
+
+    // ===== MENU TOGGLE (MANTIDO) =====
+    const menuToggle = document.getElementById('menu-toggle');
+    const header = document.getElementById('header');
     if (menuToggle && header) {
         menuToggle.addEventListener('click', () => {
-            // Alterna a classe 'nav-open' no header para abrir/fechar o menu
             header.classList.toggle('nav-open');
         });
     }
@@ -117,89 +164,55 @@ document.addEventListener('DOMContentLoaded', () => {
     // Opcional: Fechar o menu ao clicar em um link
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
-            header.classList.remove('nav-open');
+            if (header) header.classList.remove('nav-open');
         });
     });
-});
 
-
-// ===== CARRINHO MODAL =====
-const cartIcon = document.querySelector('.cart-icon');
-const cartModal = document.getElementById('cart-modal');
-const closeBtn = document.querySelector('.close-btn');
-
-cartIcon.addEventListener('click', () => {
-    cartModal.classList.add('active');
-});
-
-closeBtn.addEventListener('click', () => {
-    cartModal.classList.remove('active');
-});
-
-cartModal.addEventListener('click', (e) => {
-    if (e.target === cartModal) {
-        cartModal.classList.remove('active');
-    }
-});
-
-// ===== HEADER SCROLL EFFECT =====
-window.addEventListener('scroll', () => {
-    const header = document.getElementById('header');
-    if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-});
-
-// ===== ACTIVE NAV LINK =====
-window.addEventListener('scroll', () => {
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
+    // ===== FILTROS (MANTIDO) =====
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderMenu(currentFilter);
+        });
     });
-    
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.classList.add('active');
-        }
-    });
-});
 
-// ===== FORM HANDLERS =====
-// ===== FORM HANDLERS (COM VALIDAÇÃO BÁSICA) =====
-function handleFormSubmit(e) {
-    e.preventDefault();
+    // ===== CARRINHO MODAL (MANTIDO) =====
+    const cartIcon = document.querySelector('.cart-icon');
+    const cartModal = document.getElementById('cart-modal');
+    const closeBtn = document.querySelector('.close-btn');
     
-    // Verifica se o formulário é válido (usa a validação 'required' do HTML)
-    if (e.target.checkValidity()) {
-        const formId = e.target.id;
-        
-        if (formId === 'reserva-form') {
-            alert('Reserva realizada com sucesso! Entraremos em contacto brevemente. 🎉');
-        } else if (formId === 'contacto-form') {
-            alert('Mensagem enviada com sucesso! Agradecemos o seu contacto. 😊');
-        }
-        
-        e.target.reset();
-    } else {
-        // Se a validação falhar, o navegador exibirá a mensagem de erro padrão
-        alert('Por favor, preencha todos os campos obrigatórios.');
+    if (cartIcon && cartModal && closeBtn) {
+        cartIcon.addEventListener('click', () => {
+            cartModal.classList.add('active');
+        });
+        closeBtn.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('active');
+            }
+        });
     }
-}
 
-document.getElementById('reserva-form').addEventListener('submit', handleFormSubmit);
-document.getElementById('contacto-form').addEventListener('submit', handleFormSubmit);
+    // ===== ADIÇÃO DE LISTENERS AOS FORMULÁRIOS (CORRIGIDO) =====
+    const reservaForm = document.getElementById('reserva-form');
+    const contactoForm = document.getElementById('contacto-form');
 
-// ===== INICIALIZAR =====
-document.addEventListener('DOMContentLoaded', () => {
+    if (reservaForm) {
+        reservaForm.addEventListener('submit', handleFormSubmit);
+    }
+    if (contactoForm) {
+        contactoForm.addEventListener('submit', handleFormSubmit);
+    }
+    
+    // ===== INICIALIZAÇÃO FINAL =====
     renderMenu();
 });
 
+// O código de HEADER SCROLL EFFECT e ACTIVE NAV LINK (linhas 147-176 do seu original)
+// não precisa estar dentro do DOMContentLoaded, mas se estiver, deve ser movido para
+// dentro do bloco acima para evitar duplicação. Mantenha-o onde estava se for o caso.
+// Se você o moveu para dentro do bloco acima, remova-o de fora.

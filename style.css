@@ -868,13 +868,11 @@ body {
     transform: translateY(20px);
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
-
 /* Classe que é adicionada pelo JavaScript quando o elemento está visível */
 .fade-in-element.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
-
 /* 2. Animação de Carregamento (Refresh) para a seção HERO */
 /* O JavaScript irá adicionar a classe 'page-loading' ao body */
 body.page-loading .hero-content,
@@ -954,6 +952,7 @@ body.page-loading .hero-image {
     text-decoration: none !important; /* Garante que o link do logo não tenha sublinhado */
 }
 
+
 /* Se o sublinhado estiver no texto dentro do logo, adicione esta regra: */
 .logo-text {
     text-decoration: none !important;
@@ -995,48 +994,24 @@ body.page-loading .hero-image {
 }
 
 /* ================================================= */
-/* === CSS RESPONSIVO PARA MOBILE E TABLET (768px) === */
+/* === CORREÇÕES ESPECÍFICAS PARA MOBILE (max-width: 768px) === */
 /* ================================================= */
-
-/* 1. Oculta o ícone do menu hambúrguer por padrão em todas as telas */
-.menu-toggle {
-    display: none; 
-    cursor: pointer;
-    color: #C8A870;
-    font-size: 24px;
-    order: 3; 
-    margin-left: 15px;
-}
-
-/* 2. Garante que a navegação principal esteja visível em telas grandes (desktop) */
-@media (min-width: 769px) {
-    .nav-list {
-        display: flex !important; /* Força a navegação principal a aparecer no desktop */
-    }
-}
-
-/* 3. Regras para Celular (max-width: 768px) */
 @media (max-width: 768px) {
-    /* Torna o ícone do menu hambúrguer visível */
+    /* 1. CORREÇÃO DO MENU HAMBÚRGUER */
+    
+    /* Garante que o ícone do menu hambúrguer esteja visível */
     .menu-toggle {
-        display: block; 
+        display: block !important; 
     }
 
-    /* Oculta a lista de navegação padrão */
-    .nav-list {
+    /* Garante que a navegação principal esteja oculta por padrão */
+    .nav {
         display: none;
     }
 
-    /* Ajusta o container do header para acomodar o novo ícone */
-    .header-container {
-        padding: 0 15px;
-    }
-
-    /* 2. Estilo do Menu Aberto (Mobile) */
-    /* Quando a classe 'nav-open' é adicionada ao header */
-    .header.nav-open .nav-list {
-        display: flex;
-        flex-direction: column;
+    /* Quando o menu está aberto, exibe a navegação */
+    .header.nav-open .nav {
+        display: block;
         position: absolute;
         top: 70px; /* Altura do seu header */
         left: 0;
@@ -1044,8 +1019,12 @@ body.page-loading .hero-image {
         background: #0F2424; /* Cor de fundo do seu header */
         border-top: 1px solid #C8A870;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-        padding: 10px 0;
         z-index: 999;
+    }
+
+    .header.nav-open .nav-list {
+        flex-direction: column;
+        padding: 10px 0;
     }
 
     .header.nav-open .nav-list li {
@@ -1061,99 +1040,122 @@ body.page-loading .hero-image {
         letter-spacing: 2px;
     }
 
-    /* 3. Ajustes de Layout Geral */
-
-    /* Garante que o texto em parágrafos fique justificado, se for o caso */
+    /* 2. CORREÇÃO DE CENTRALIZAÇÃO GERAL */
+    
+    /* Remove a centralização do texto em parágrafos que foi adicionada no seu CSS (linha 1068) */
     p {
-        text-align: justify;
+        text-align: left !important; /* Força o alinhamento à esquerda */
     }
 
-    /* Seções de Conteúdo (Hero, Destaque, Sobre, Contacto) */
-    .hero,
-    .featured-content,
-    .sobre-content,
-    .contacto-grid {
-        grid-template-columns: 1fr; /* Coluna única para mobile */
-        padding: 40px 20px;
-        gap: 40px;
+    /* Garante que o conteúdo principal das seções não esteja centralizado */
+    .hero-content,
+    .featured-text,
+    .sobre-text,
+    .contacto-info {
+        align-items: flex-start; /* Alinha o conteúdo à esquerda */
+        text-align: left; /* Alinha o texto à esquerda */
     }
 
-    /* Inverte a ordem da imagem e texto na seção "Sobre" para melhor leitura */
-    .sobre-content .sobre-image {
-        order: -1;
+    /* Alinha títulos e subtítulos à esquerda, exceto onde a centralização é desejada (section-header) */
+    .hero-title,
+    .hero-subtitle,
+    .featured-title {
+        text-align: left !important;
     }
 
-    /* Ajuste para o título principal */
-    .hero-title {
-        font-size: 2.5rem;
-        text-align: center;
-    }
-
-    .hero-subtitle {
-        text-align: center;
-    }
-
-    /* Centraliza o botão na seção Hero */
+    /* Garante que o botão na seção Hero não esteja centralizado */
     .hero-content a.btn {
-        margin: 0 auto;
+        margin: 0; /* Remove o margin: 0 auto */
     }
 
-    /* Ajuste para o formulário de Reserva */
-    .reserva-form {
-        grid-template-columns: 1fr; /* Coluna única para o formulário */
+    /* 3. CORREÇÃO DA BARRA DE PESQUISA */
+    .search-bar .container {
+        margin: 0;
+        padding: 0 20px;
+        justify-content: flex-start !important; /* <-- impede centralização */
     }
 
-    /* Ajuste para a Galeria (página separada) */
-    .gallery-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 10px;
+    /* EMPURRA O ÍCONE DE SEARCH PARA A DIREITA */
+    .search-icon { 
+        margin-left: auto !important;
+        margin-right: 15px;  
     }
 
-    .gallery-item img {
-        height: 250px; /* Altura ajustada para mobile */
+    /* 4. CORREÇÃO DE VISIBILIDADE NA SEÇÃO DE RESERVA */
+    
+    /* Garante que os campos de data e hora tenham o texto visível */
+    .reserva-form input[type="date"],
+    .reserva-form input[type="time"] {
+        color: #F5F5DC; 
     }
 
-    /* Ajuste para o Footer */
-    .footer-content {
-        flex-direction: column;
-        gap: 15px;
+    /* Garante que o ícone do calendário/relógio seja visível (pode variar por navegador) */
+    .reserva-form input[type="date"]::-webkit-calendar-picker-indicator,
+    .reserva-form input[type="time"]::-webkit-calendar-picker-indicator {
+        filter: invert(80%); /* Inverte a cor para ser visível no fundo escuro */
+    }
+
+    /* Garante que o placeholder do SELECT seja visível */
+    .reserva-form select {
+        color: #C8A870;
+    }
+    
+    /* Garante que as opções do select tenham fundo branco e texto preto para contraste */
+    .reserva-form select option {
+        color: #000000; 
+        background-color: #ffffff;
+    }
+    
+    /* Se o select estiver com a opção padrão selecionada, use a cor do placeholder */
+    .reserva-form select:invalid {
+        color: #C8A870;
+    }
+    
+    /* Se o select tiver uma opção válida selecionada, use a cor do texto normal */
+    .reserva-form select:valid {
+        color: #F5F5DC;
     }
 }
 
-/* ================================================= */
-/* === AJUSTES PARA TABLETS (769px a 1024px) === */
-/* ================================================= */
-@media (min-width: 769px) and (max-width: 1024px) {
-    /* Oculta a navegação principal para que o menu hambúrguer funcione */
-    .nav-list {
-        display: none;
-    }
-    
-    /* Torna o ícone do menu hambúrguer visível */
+/* ================================================================= */
+/* === OCULTA O HAMBÚRGUER EM DESKTOP/LAPTOP (min-width: 769px) === */
+/* ================================================================= */
+@media (min-width: 769px) {
+    /*
+      Oculta o ícone do menu hambúrguer em telas maiores,
+      pois a navegação principal (.nav) já estará visível.
+    */
     .menu-toggle {
-        display: block;
-    }
-    
-    .header-container {
-        padding: 0 30px;
+        display: none !important; /* Garante que o hambúrguer desapareça */
     }
 
-    .hero {
-        gap: 40px;
-        padding: 70px 30px;
+    /*
+      Opcional: Garante que a navegação principal (.nav) esteja sempre
+      visível em telas de desktop, caso algum outro estilo a esconda.
+    */
+    .nav {
+        display: flex !important; /* ou 'block', dependendo do seu layout original */
     }
+}
 
-    .hero-title {
-        font-size: 3rem;
-    }
+/* ========================================= */
+/* ===== ESTILOS PARA MENSAGEM DE SUCESSO ===== */
+/* ========================================= */
+.success-message {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #C8A870;
+    background-color: #0F2424;
+    color: #F5F5DC;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 0;
+    display: none; /* Inicialmente oculto */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
 
-    .menu-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
-
-    .featured-content,
-    .sobre-content,
-    .contacto-grid {
-        gap: 40px;
-    }
+.success-message.show {
+    display: block;
+    opacity: 1;
 }

@@ -164,46 +164,47 @@
             </div>
         </div>
     </section>
-
-    <!-- RESERVA SECTION -->
-    <section id="reserva" class="reserva-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">FAÇA SUA RESERVA</h2>
-                <p class="section-subtitle">Reserve sua mesa e desfrute de uma experiência inesquecível</p>
-            </div>
-
-            <form class="reserva-form" id="reserva-form" action="#" method="POST">
-                <div class="form-group">
-                    <input type="text" placeholder="Seu Nome" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" placeholder="Seu Email" required>
-                </div>
-                <div class="form-group">
-                    <input type="tel" placeholder="Seu Telefone" required>
-                </div>
-                <div class="form-group">
-                    <input type="date" required>
-                </div>
-                <div class="form-group">
-                    <input type="time" required>
-                </div>
-                <div class="form-group">
-                    <select required>
-                        <option value="">Número de Pessoas</option>
-                        <option value="1">1 Pessoa</option>
-                        <option value="2">2 Pessoas</option>
-                        <option value="3">3 Pessoas</option>
-                        <option value="4">4 Pessoas</option>
-                        <option value="5">5 Pessoas</option>
-                        <option value="6">6+ Pessoas</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn btn-primary">RESERVAR AGORA</button>
-            </form>
+<!-- RESERVA SECTION -->
+<section id="reserva" class="reserva-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">FAÇA SUA RESERVA</h2>
+            <p class="section-subtitle">Reserve sua mesa e desfrute de uma experiência inesquecível</p>
         </div>
-    </section>
+
+        <form class="reserva-form" id="reserva-form">
+            <div class="form-group">
+                <input type="text" name="nome" placeholder="Seu Nome" required>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Seu Email" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" name="telefone" placeholder="Seu Telefone" required>
+            </div>
+            <div class="form-group">
+                <input type="date" name="data" required>
+            </div>
+            <div class="form-group">
+                <input type="time" name="hora" required>
+            </div>
+            <div class="form-group">
+                <select name="pessoas" required>
+                    <option value="">Número de Pessoas</option>
+                    <option value="1">1 Pessoa</option>
+                    <option value="2">2 Pessoas</option>
+                    <option value="3">3 Pessoas</option>
+                    <option value="4">4 Pessoas</option>
+                    <option value="5">5 Pessoas</option>
+                    <option value="6">6+ Pessoas</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">RESERVAR AGORA</button>
+            <div id="reserva-message" class="success-message"></div>
+        </form>
+    </div>
+</section>
+
 
     <!-- SOBRE SECTION -->
     <section id="sobre" class="sobre-section">
@@ -224,31 +225,34 @@
         </div>
     </section>
 
-    <!-- CONTACTO SECTION -->
-    <section id="contacto" class="contacto-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title12">ENTRE EM CONTACTO</h2>
-            </div>
-
-            <div class="contacto-grid">
-                <div class="contacto-info">
-                    <h3>Informações de Contacto</h3>
-                    <p><strong>Email:</strong> info@deliciamocambique.com</p>
-                    <p><strong>Telefone:</strong> +258 21 123456</p>
-                    <p><strong>Endereço:</strong> Av. Julius Nyerere, 123 - Maputo, Moçambique</p>
-                    <p><strong>Horário:</strong> Seg-Dom: 11:00 - 23:00</p>
-                </div>
-
-                <form class="contacto-form" id="contacto-form" action="#" method="POST">
-                    <input type="text" placeholder="Seu Nome" required>
-                    <input type="email" placeholder="Seu Email" required>
-                    <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
-                    <button type="submit" class="btn btn-primary">ENVIAR</button>
-                </form>
-            </div>
+ <!-- CONTACTO SECTION -->
+<section id="contacto" class="contacto-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title12">ENTRE EM CONTACTO</h2>
         </div>
-    </section>
+
+        <div class="contacto-grid">
+            <div class="contacto-info">
+                <h3>Informações de Contacto</h3>
+                <p><strong>Email:</strong> info@deliciamocambique.com</p>
+                <p><strong>Telefone:</strong> +258 21 123456</p>
+                <p><strong>Endereço:</strong> Av. Julius Nyerere, 123 - Maputo, Moçambique</p>
+                <p><strong>Horário:</strong> Seg-Dom: 11:00 - 23:00</p>
+            </div>
+
+            <form class="contacto-form" id="contacto-form">
+                <input type="text" name="nome" placeholder="Seu Nome" required>
+                <input type="email" name="email" placeholder="Seu Email" required>
+                <textarea name="mensagem" placeholder="Sua Mensagem" rows="5" required></textarea>
+                <button type="submit" class="btn btn-primary">ENVIAR</button>
+            </form>
+            <div id="contacto-message" class="success-message"></div>
+
+        </div>
+    </div>
+</section>
+
 
     <!-- FOOTER -->
     <!-- FOOTER -->
