@@ -1159,3 +1159,35 @@ body.page-loading .hero-image {
     display: block;
     opacity: 1;
 }
+/* ===================================================================== */
+/* === CORREÇÃO PARA CAMPOS DE DATA E HORA EM DISPOSITIVOS MÓVEIS === */
+/* ===================================================================== */
+
+/* Garante que o texto dentro dos campos de data e hora seja visível */
+.reserva-form input[type="date"],
+.reserva-form input[type="time"] {
+    color: #F5F5DC; /* Cor do texto principal (bege claro) */
+    -webkit-appearance: none; /* Remove a estilização padrão do iOS */
+    -moz-appearance: none; /* Remove a estilização padrão do Firefox */
+    appearance: none; /* Remove a estilização padrão */
+}
+
+/* Garante que o texto do placeholder (se houver) seja visível */
+.reserva-form input[type="date"]::placeholder,
+.reserva-form input[type="time"]::placeholder {
+    color: #C8A870; /* Cor do placeholder (dourado) */
+}
+
+/* Força a cor do ícone do calendário e do relógio a ser visível (funciona na maioria dos navegadores) */
+.reserva-form input[type="date"]::-webkit-calendar-picker-indicator,
+.reserva-form input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(80%) brightness(1.2); /* Inverte a cor do ícone para branco/bege e ajusta o brilho */
+    cursor: pointer;
+}
+
+/* Ajuste para garantir que, ao selecionar uma data, a cor do texto permaneça */
+.reserva-form select:valid,
+.reserva-form input[type="date"]:valid,
+.reserva-form input[type="time"]:valid {
+    color: #F5F5DC;
+}
