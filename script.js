@@ -216,3 +216,29 @@ document.addEventListener('DOMContentLoaded', () => {
 // não precisa estar dentro do DOMContentLoaded, mas se estiver, deve ser movido para
 // dentro do bloco acima para evitar duplicação. Mantenha-o onde estava se for o caso.
 // Se você o moveu para dentro do bloco acima, remova-o de fora.
+/// =================================================================
+// ===== ATIVADOR DE ANIMAÇÃO REPETÍVEL (AO SUBIR E DESCER) =====
+// =================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const elementsToAnimate = document.querySelectorAll('.animate-on-load');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            // Se o elemento está visível na tela...
+            if (entry.isIntersecting) {
+                // ...adiciona a classe para animar a entrada.
+                entry.target.classList.add('is-visible');
+            } else {
+                // Se o elemento SAIU da tela...
+                // ...remove a classe para "resetar" a animação para a próxima vez.
+                entry.target.classList.remove('is-visible');
+            }
+        });
+    }, {
+        threshold: 0.15 // Ação é disparada quando 15% do elemento está visível
+    });
+
+    elementsToAnimate.forEach(element => {
+        observer.observe(element);
+    });
+});
